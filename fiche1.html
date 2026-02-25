@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Résultat</title>
+</head>
+<body>
+  <h1>Résultat du formulaire</h1>
+  <script>
+    // Récupère les paramètres de l’URL
+    const params = new URLSearchParams(window.location.search);
+    const nom = params.get("nom");
+
+    // Affiche le résultat
+    document.write("Bonjour, " + nom);
+  </script>
+</body>
+</html>

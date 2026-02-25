@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marius — Réseau pro</title>
+  <style>
+    :root {
+      --brand: #0a66c2;    /* bleu marque */
+      --brand-dark: #004182;
+      --bg: #f3f2ef;
+      --text: #1f1f1f;
+      --muted: #6f6f6f;
+      --card: #fff;
+      --border: #e0e0e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: grid;
+      grid-template-columns: 200px 1fr 280px;
+      gap: 12px;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+    .brand .logo {
+      width: 32px;
+      height: 32px;
+      background: var(--brand);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #eef3f8;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .search input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      outline: none;
+      font-size: 14px;
+    }
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--brand);
+      color: var(--brand);
+      background: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .btn:hover { filter: brightness(0.98); }
+
+    /* Layout */
+    .container {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 260px 1fr 300px;
+      gap: 16px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .card .section {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .card .section:first-child { border-top: none; }
+
+    /* Sidebar (profil) */
+    .profile-cover {
+      height: 80px;
+      background: linear-gradient(90deg, var(--brand), var(--brand-dark));
+    }
+    .profile-info {
+      position: relative;
+      padding: 16px;
+    }
+    .avatar {
+      position: absolute;
+      top: -24px;
+      left: 16px;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      background: #d0e6f9;
+      display: grid;
+      place-items: center;
+      color: var(--brand-dark);
+      font-weight: 800;
+      font-size: 22px;
+    }
+    .name { margin-left: 96px; font-weight: 700; font-size: 18px; }
+    .headline { margin-left: 96px; color: var(--muted); font-size: 14px; }
+    .profile-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .profile-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+    /* Feed */
+    .composer .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .composer input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      outline: none;
+    }
+    .post {
+      display: grid;
+      gap: 8px;
+    }
+    .post .meta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .post .author {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .post .content { font-size: 15px; line-height: 1.5; }
+    .post .actions {
+      justify-content: flex-start;
+      gap: 12px;
+    }
+
+    /* Right rail */
+    .suggestions .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+    }
+    .suggestions .item:first-child { border-top: none; }
+    .suggestions .mini {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .mini .dot {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: #eef3f8;
+      display: grid; place-items: center; color: var(--brand-dark); font-weight: 700;
+    }
+    .mini .label { font-weight: 600; }
+    .mini .sub { color: var(--muted); font-size: 12px; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .nav { grid-template-columns: 160px 1fr 1fr; }
+      .container { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .actions .btn:not(.primary) { display: none; }
+      .name, .headline { margin-left: 0; }
+      .avatar { position: static; margin-bottom: 12px; }
+      .profile-info { padding-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>Marius</div>
+      </div>
+      <div class="search">
+        <span style="color:#6f6f6f;">🔎</span>
+        <input type="text" placeholder="Rechercher" aria-label="Rechercher" />
+      </div>
+      <div class="actions">
+        <button class="btn">Se connecter</button>
+        <button class="btn primary">S’inscrire</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Profil à gauche -->
+    <aside>
+      <div class="card">
+        <div class="profile-cover"></div>
+        <div class="profile-info">
+          <div class="avatar">MA</div>
+          <div class="name">Marius Agbossou</div>
+          <div class="headline">Développeur web • Lomé, Togo</div>
+          <div class="profile-stats">
+            <div><strong>Relations:</strong> 245</div>
+            <div><strong>Vues:</strong> 1 ,2k</div>
+          </div>
+          <div class="profile-actions">
+            <button class="btn primary">Ajouter aux relations</button>
+            <button class="btn">Message</button>
+          </div>
+        </div>
+        <div class="section">
+          <strong>À propos</strong>
+          <p style="color:var(--muted); margin:8px 0 0;">
+            Passionné par le web et les produits numériques. J’aime apprendre, créer et partager.
+          </p>
+        </div>
+        <div class="section">
+          <strong>Compétences</strong>
+          <ul style="color:var(--muted); padding-left:18px; margin:8px 0 0;">
+            <li>HTML/CSS, accessibilité</li>
+            <li>JavaScript (bases)</li>
+            <li>Productivité numérique</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Fil d’actualités -->
+    <section>
+      <div class="card composer">
+        <div class="section">
+          <div class="row">
+            <div class="avatar" style="position:static;width:40px;height:40px;font-size:14px;border:2px solid #fff;">MA</div>
+            <input type="text" placeholder="Commencer un post" />
+            <button class="btn primary">Publier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card post">
+        <div class="section">
+          <div class="meta">
+            <div class="avatar" style="position:static;width:40px;height:40px;font-size:14px;border:2px solid #fff;">MA</div>
+            <div>
+              <div class="author">Marius Agbossou</div>
+              <div>Il y a 2 h • Public</div>
+            </div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="content">
+            Bonjour à tous ! Je construis “Marius”, un réseau pro simple pour partager nos projets, apprendre et se connecter.
+          </div>
+        </div>
+        <div class="section actions">
+          <button class="btn">J’aime</button>
+          <button class="btn">Commenter</button>
+          <button class="btn">Partager</button>
+        </div>
+      </div>
+
+      <div class="card post">
+        <div class="section">
+          <div class="meta">
+            <div class="avatar" style="position:static;width:40px;height:40px;font-size:14px;border:2px solid #fff;">JS</div>
+            <div>
+              <div class="author">Jane S.</div>
+              <div>Il y a 1 j • Relations</div>
+            </div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="content">
+            Astuce frontend: utilisez les variables CSS pour harmoniser les couleurs et simplifier les thèmes.
+          </div>
+        </div>
+        <div class="section actions">
+          <button class="btn">J’aime</button>
+          <button class="btn">Commenter</button>
+          <button class="btn">Partager</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Suggestions à droite -->
+    <aside>
+      <div class="card suggestions">
+        <div class="section">
+          <strong>Personnes que vous pourriez connaître</strong>
+        </div>
+        <div class="section item">
+          <div class="mini">
+            <div class="dot">AK</div>
+            <div>
+              <div class="label">Aïcha K.</div>
+              <div class="sub">UI Designer • Cotonou</div>
+            </div>
+          </div>
+          <button class="btn">Se connecter</button>
+        </div>
+        <div class="section item">
+          <div class="mini">
+            <div class="dot">KT</div>
+            <div>
+              <div class="label">Koffi T.</div>
+              <div class="sub">Dev backend • Lomé</div>
+            </div>
+          </div>
+          <button class="btn">Se connecter</button>
+        </div>
+        <div class="section item">
+          <div class="mini">
+            <div class="dot">MN</div>
+            <div>
+              <div class="label">Mina N.</div>
+              <div class="sub">Growth • Accra</div>
+            </div>
+          </div>
+          <button class="btn">Se connecter</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section">
+          <strong>Tendances</strong>
+          <ul style="color:var(--muted); padding-left:18px; margin:8px 0 0;">
+            <li>Astuce CSS: flex + gap</li>
+            <li>Accessibilité: aria-label et contrastes</li>
+            <li>Microcopy efficace pour l’onboarding</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer style="max-width:1100px;margin:20px auto;padding:20px 16px;color:var(--muted);">
+    © 2026 Marius — Réseau professionnel
+  </footer>
+</body>
+</html>
